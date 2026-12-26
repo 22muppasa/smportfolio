@@ -31,9 +31,35 @@ function choose(group,apply){
   apply(i,b)
  })
 }
-choose('#filter',(i,b)=>{
- for(const el of document.querySelectorAll('article'))el.hidden=!!i&&el.dataset.kind!==b.textContent.toLowerCase()
-})
+const projects=[...document.querySelectorAll('article')]
+const filters=[...document.querySelectorAll('#filter button')]
+function filterProjects(index) {
+ projects.forEach((project,i)=>{
+  project.hidden=index===0 ? i>=6 : index!==3 && project.dataset.kind!==filters[index].textContent.toLowerCase()
+ })
+ one('#more').hidden=index!==0
+}
+choose('#filter',filterProjects)
+filterProjects(0)
+one('#more').onclick=()=>{
+ filters[3].click()
+ projects[6].tabIndex=-1
+ projects[6].focus({preventScroll:true})
+ projects[6].scrollIntoView({block:'start'})
+}
+// Recorded checkpoints in queueforge/evidence/workflow-history.json.
+const steps=[one('#event').textContent,
+ 'Both jobs finished. The README had 2,042 words and the security policy had 416. The report is waiting for approval.',
+ 'The operator approved these inputs at revision 2. QueueForge queued one report job.',
+ 'The report counted 2,458 words across both documents. All three jobs finished in one attempt each.']
+let checkpoint=0
+function playback(){
+ document.querySelectorAll('#trace li').forEach((el,i)=>el.setAttribute('aria-current',i===checkpoint?'step':'false'))
+ one('#event').textContent=steps[checkpoint]
+ one('#next').textContent=checkpoint===3?'Replay from start ↻':'Next checkpoint →'
+}
+one('#next').onclick=()=>{checkpoint=(checkpoint+1)%steps.length;playback()}
+playback()
 choose('#rates',i=>{
  const values=[[50.1,49.6,'98.4'],[150,109.5,'3,519.0'],[299.9,107.1,'17,036.1']][i]
  document.querySelectorAll('.bar').forEach((el,j)=>{
@@ -46,7 +72,7 @@ function reveal(){
  if(!location.hash)return
  const target=document.getElementById(location.hash.slice(1))
  if(!target||target.tagName!=='ARTICLE')return
- if(target.hidden)one('#filter button').click()
+ if(target.hidden)filters[3].click()
  const details=target.querySelector('details')
  if(details)details.open=true
  target.scrollIntoView()
@@ -73,15 +99,3 @@ explore.addEventListener('pointermove',event=>{
  explore.style.translate=[(event.clientX-box.left-box.width/2)*.09+'px',(event.clientY-box.top-box.height/2)*.14+'px'].join(' ')
 })
 explore.addEventListener('pointerleave',()=>explore.style.translate='')
-if('IntersectionObserver' in window){
- const observe=new IntersectionObserver(entries=>{
-  for(const {target,isIntersecting} of entries){
-   if(!isIntersecting)continue
-   observe.unobserve(target)
-   if(!reduced.matches&&target.animate)target.animate(
-    [{opacity:.55,transform:'translateY(14px)'},{opacity:1,transform:'none'}],
-    {duration:380,easing:'cubic-bezier(.2,.7,.2,1)'})
-  }
- })
- document.querySelectorAll('article').forEach(el=>observe.observe(el))
-}

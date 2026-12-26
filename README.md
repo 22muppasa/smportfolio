@@ -1,10 +1,12 @@
 # Sashank Muppaneni · Software engineering & design
 
-[Open the portfolio](https://22muppasa.github.io/smportfolio/) · [GitHub profile](https://github.com/22muppasa) · [LinkedIn](https://www.linkedin.com/in/sashank-muppaneni-5926b422)
+[Open the portfolio](https://22muppasa.github.io/smportfolio/) · [GitHub profile](https://github.com/22muppasa) · [LinkedIn](https://www.linkedin.com/in/sashank-muppaneni-5926b422b/)
 
 A static portfolio with project filters, an interactive SVG study, and engineering walkthroughs alongside a gallery of web designs.
 
 ![Portfolio preview](images/cover.png)
+
+[Public résumé](https://22muppasa.github.io/smportfolio/Sashank-Muppaneni-Resume.pdf) · [Workflow recording](https://github.com/22muppasa/queueforge/blob/main/evidence/workflow-history.json)
 
 ## Explore the work
 
