@@ -58,3 +58,24 @@ one('#threshold').oninput=e=>{
  one('#cutoff').textContent=value.toFixed(2)
  one('#decision').textContent=value<=.62?'Class 1':'Class 0'
 }
+
+// Small pointer attraction and one-time reveals, with no motion on reduced-motion devices.
+const explore=one('.cta')
+explore.addEventListener('pointermove',event=>{
+ if(event.pointerType!=='mouse'||reduced.matches)return
+ const box=explore.getBoundingClientRect()
+ explore.style.translate=[(event.clientX-box.left-box.width/2)*.09+'px',(event.clientY-box.top-box.height/2)*.14+'px'].join(' ')
+})
+explore.addEventListener('pointerleave',()=>explore.style.translate='')
+if('IntersectionObserver' in window){
+ const observe=new IntersectionObserver(entries=>{
+  for(const {target,isIntersecting} of entries){
+   if(!isIntersecting)continue
+   observe.unobserve(target)
+   if(!reduced.matches&&target.animate)target.animate(
+    [{opacity:.55,transform:'translateY(14px)'},{opacity:1,transform:'none'}],
+    {duration:380,easing:'cubic-bezier(.2,.7,.2,1)'})
+  }
+ })
+ document.querySelectorAll('article').forEach(el=>observe.observe(el))
+}
