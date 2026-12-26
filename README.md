@@ -10,8 +10,8 @@ A static portfolio with project filters, an interactive SVG study, and engineeri
 
 - [QueueForge](https://22muppasa.github.io/smportfolio/#queueforge) compares admission, completion and queue delay using [recorded trials](https://github.com/22muppasa/queueforge/blob/main/evidence/benchmark-results.md).
 - [CampusIndex](https://22muppasa.github.io/smportfolio/#CampusIndex) separates the [50,000-document benchmark](https://github.com/22muppasa/CampusIndex/blob/main/benchmarks/latest.md) from the 18-page offline interface.
-- [GlucoGuard](https://22muppasa.github.io/smportfolio/#glucoguard) illustrates a classification threshold with a fixed synthetic score. It accepts no health information and sends no prediction requests.
-- [LifeOS Boards](https://github.com/22muppasa/LifeOS-Boards) models user-defined trackers in SQLite. [GlucoGuard ML](https://github.com/22muppasa/GlucoGuard-ML) includes the runnable synthetic backend.
+- [GlucoGuard](https://22muppasa.github.io/smportfolio/#glucoguard) displays measured precision and recall from [validation counts](https://github.com/22muppasa/GlucoGuard-ML/blob/main/validation.json). No health information is collected.
+- [LifeOS Boards](https://github.com/22muppasa/LifeOS-Boards) models user-defined trackers in SQLite. [GlucoGuard ML](https://github.com/22muppasa/GlucoGuard-ML) serves the exported neural network trained from the original 100,000-row file.
 - [Website gallery](https://22muppasa.github.io/smportfolio/#stellaraero) includes aerospace, event, restaurant and storefront design.
 
 ## Local preview
