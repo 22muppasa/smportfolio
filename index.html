@@ -40,11 +40,11 @@
 <details><summary>What does a fast response time hide?</summary><p>At 500 requests per second, successful responses took 27.3 ms at p95. That figure leaves out the 40.72% of requests that got a 503 when all eight slots were full.</p><p>The five-second uncached test used two local servers with 25 ms delays. It measures how the gateway handles overload. Actual model latency varies.</p></details>
 <div class="links"><a aria-label="GitHub — RelayGate" href="https://github.com/22muppasa/RelayGate">GitHub ↗</a><a href="https://github.com/22muppasa/RelayGate/blob/main/benchmarks/README.md">Load and cache tests ↗</a></div></article>
 <article data-featured="" data-kind="design engineering" id="field">
-<a class="preview" href="field/"><img alt="CS Club particle field and live distance counter" src="images/field.jpg" width="1280" height="800" loading="lazy"/></a>
+<div class="preview"><img alt="CS Club particle field and live distance counter" src="images/field.jpg" width="1280" height="800" loading="lazy"/></div>
 <small>Creative coding · Algorithms</small><h3>CS Club particle field</h3>
-<p>Move the pointer through a network of particles. Change the density to see how much work it takes to draw each frame.</p><p class="stack">JavaScript · Canvas 2D · Spatial hashing</p>
+<p>A Canvas animation that responds to pointer movement and counts how many distance checks each frame takes as particle density changes.</p><p class="stack">JavaScript · Canvas 2D · Spatial hashing</p>
 <details><summary>Which points need a distance check?</summary><p>I divide the canvas into squares as wide as the connection radius. Each point only needs to check its own square and the eight around it.</p><p>On a fixed 600-point example, the grid found the same connections as brute force with 16,507 checks out of 179,700 possible pairs. Put every point in one square and that advantage disappears.</p></details>
-<div class="links"><a href="field/">Try the field ↗</a><a aria-label="GitHub — CS Club" href="https://github.com/22muppasa/cs-club-particle-landing">GitHub ↗</a></div></article>
+<div class="links"><span>Private source</span></div></article>
 <article data-kind="engineering design" id="claire">
 <div class="search voice"><small>CLAIRE / Voice interaction</small><b>“Call for help”</b><span>Voice request → Robot command<br/>Status update → Operator display</span></div>
 <small>Robotics · Team project</small><h3>CLAIRE</h3>
