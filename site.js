@@ -36,15 +36,23 @@ const filters=[...document.querySelectorAll('#filter button')]
 const more=one('#more')
 filters[3].textContent='All '+projects.length
 more.textContent='Show all '+projects.length+' projects ↓'
+// Restore a shared URL without writing a second history entry.
+const filterIds=['projects','engineering','design','all-projects']
 function filterProjects(index) {
+ filters.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)))
  projects.forEach(project=>{
   const matches=project.dataset.kind.split(' ').includes(filters[index].textContent.toLowerCase())
   project.hidden=index===0 ? !project.hasAttribute('data-featured') : index!==3 && !matches
  })
  more.hidden=index!==0 || !projects.some(project=>project.hidden)
 }
-choose('#filter',filterProjects)
-filterProjects(0)
+filters.forEach((button,index)=>{
+ button.onclick=()=>{
+  filterProjects(index)
+  const hash='#'+filterIds[index]
+  if(location.hash!==hash)history.pushState(null,'',hash)
+ }
+})
 more.onclick=()=>{
  const first=projects.find(project=>project.hidden)
  filters[3].click()
@@ -92,20 +100,34 @@ choose('#rates',i=>{
  one('#wait').textContent='p95 queue wait · '+values[2]+' ms'
 })
 function reveal(){
- if(!location.hash)return
- const target=document.getElementById(location.hash.slice(1))
- if(!target||target.tagName!=='ARTICLE')return
- if(target.hidden)filters[3].click()
+ const fragment=location.hash.slice(1)
+ const index=filterIds.indexOf(fragment)
+ const target=document.getElementById(fragment)
+ if(index!==-1){
+  filterProjects(index)
+  one('#projects').scrollIntoView()
+  return
+ }
+ if(!target || target.tagName!=='ARTICLE'){
+  if(!fragment)filterProjects(0)
+  return
+ }
+ filterProjects(target.hasAttribute('data-featured') ? 0 : 3)
  const details=target.querySelector('details')
  if(details)details.open=true
  target.scrollIntoView()
 }
+filterProjects(0)
 addEventListener('hashchange',reveal)
 // Browsers do not fire hashchange when following the same fragment again.
 document.addEventListener('click',event=>{
  if(event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
  const link=event.target.closest('a[href^="#"]')
- if(link && link.hash===location.hash)reveal()
+ if(link && link.hash===location.hash){
+  event.preventDefault()
+  if(filterIds.includes(link.hash.slice(1)) || link.hash && document.getElementById(link.hash.slice(1))?.tagName==='ARTICLE') reveal()
+  else document.getElementById(link.hash.slice(1))?.scrollIntoView()
+ }
 })
 reveal()
 // Validation counts by threshold from GlucoGuard-ML/validation.json (TP, FP, FN).

@@ -32,7 +32,9 @@ python check_portfolio.py
 python check_portfolio.py https://22muppasa.github.io/smportfolio/
 ```
 
-The same checks run against the local file and the GitHub Pages deployment at eight viewport widths from 320 to 1440 pixels. They cover filtering, keyboard actions in the camp demo, crash recovery playback, load controls, the classifier slider, direct links and horizontal overflow. They do not open external demos or submit any forms.
+The same checks run against the local file and the GitHub Pages deployment at eight viewport widths from 320 to 1440 pixels. They cover filter URLs across refresh, Back and Forward, keyboard actions in the camp demo, crash recovery playback, load controls, the classifier slider, direct links and horizontal overflow. They do not open external demos or submit any forms.
+
+[Featured](https://22muppasa.github.io/smportfolio/#projects) · [Engineering](https://22muppasa.github.io/smportfolio/#engineering) · [Design](https://22muppasa.github.io/smportfolio/#design) · [All](https://22muppasa.github.io/smportfolio/#all-projects)
 
 ## Updating a project
 

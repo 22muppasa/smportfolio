@@ -55,6 +55,20 @@ def check_page(page, url, width):
     page.goto(url + "#wick")
     page.locator("#wick details[open]").wait_for()
     assert page.locator("#wick").is_visible()
+    # Filtering a deep link must also change the URL on reload, Back and Forward.
+    page.locator("#filter button").first.click()
+    assert page.url.endswith("#projects")
+    page.reload()
+    assert page.locator("#wick").is_hidden()
+    page.go_back()
+    page.locator("#wick:visible").wait_for()
+    page.go_forward()
+    page.locator("#wick").wait_for(state="hidden")
+    for key, count in [("engineering", 13), ("design", 8), ("all-projects", 18)]:
+        page.locator("#" + key).click()
+        page.reload()
+        page.locator("#" + key + '[aria-pressed="true"]').wait_for()
+        assert page.locator("article:visible").count() == count
 
 
 if __name__ == "__main__":
