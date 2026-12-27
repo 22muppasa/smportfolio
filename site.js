@@ -33,20 +33,35 @@ function choose(group,apply){
 }
 const projects=[...document.querySelectorAll('article')]
 const filters=[...document.querySelectorAll('#filter button')]
+const more=one('#more')
+filters[3].textContent='All '+projects.length
+more.textContent='Show all '+projects.length+' projects ↓'
 function filterProjects(index) {
- projects.forEach((project,i)=>{
-  project.hidden=index===0 ? i>=6 : index!==3 && project.dataset.kind!==filters[index].textContent.toLowerCase()
+ projects.forEach(project=>{
+  const matches=project.dataset.kind.split(' ').includes(filters[index].textContent.toLowerCase())
+  project.hidden=index===0 ? !project.hasAttribute('data-featured') : index!==3 && !matches
  })
- one('#more').hidden=index!==0
+ more.hidden=index!==0 || !projects.some(project=>project.hidden)
 }
 choose('#filter',filterProjects)
 filterProjects(0)
-one('#more').onclick=()=>{
+more.onclick=()=>{
+ const first=projects.find(project=>project.hidden)
  filters[3].click()
- projects[6].tabIndex=-1
- projects[6].focus({preventScroll:true})
- projects[6].scrollIntoView({block:'start'})
+ if(first){
+  first.tabIndex=-1
+  first.focus({preventScroll:true})
+  first.scrollIntoView({block:'start'})
+ }
 }
+const routes=[
+ ['Find a student’s work','Open a linked profile, browse projects and message the team.'],
+ ['Share a camp project','Review enrollments, select a student and add work to their gallery.']
+]
+choose('#roles',i=>{
+ one('#journey b').textContent=routes[i][0]
+ one('#journey span').textContent=routes[i][1]
+})
 // Recorded checkpoints in queueforge/evidence/workflow-history.json.
 const steps=[one('#event').textContent,
  'Both jobs finished. The README had 2,042 words and the security policy had 416. The report is waiting for approval.',
