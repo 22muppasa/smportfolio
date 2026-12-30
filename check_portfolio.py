@@ -15,7 +15,7 @@ def check_page(page, url, width):
     assert page.evaluate("document.documentElement.scrollWidth") == width
 
     page.locator('.quick a[href="#xperience"]').click()
-    page.locator("#xperience details[open]").wait_for()
+    page.locator("#xperience .preview img").wait_for(state="visible")
     hero = page.locator("#xperience .preview img")
     assert hero.is_visible()
     hero.scroll_into_view_if_needed()
@@ -32,8 +32,14 @@ def check_page(page, url, width):
         assert checkpoint in page.inner_text("#event")
     page.locator("#rates button").first.click()
     assert "98.4" in page.inner_text("#wait")
-    page.locator("#threshold").press("End")
-    assert page.inner_text("#cutoff") == "0.95"
+    for project_id in ["xperience", "stellaraero", "necs2026"]:
+        assert not page.locator("#" + project_id + " details").count()
+    gluco = page.locator("#glucoguard .preview img")
+    gluco.scroll_into_view_if_needed()
+    page.wait_for_function("document.querySelector('#glucoguard .preview img').complete && document.querySelector('#glucoguard .preview img').naturalWidth > 0")
+    assert gluco.evaluate("(image) => image.naturalWidth === 960 && image.naturalHeight === 600")
+    assert page.locator("#glucoguard .preview").get_attribute("href") == "https://glucoguard.netlify.app/"
+    assert not page.locator("#threshold").count()
 
     page.locator("#more").click()
     assert page.locator("article:visible").count() == 18

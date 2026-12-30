@@ -11,10 +11,10 @@ A static portfolio with project filters, an interactive SVG study, and engineeri
 ## Explore the work
 
 - [QueueForge](https://22muppasa.github.io/smportfolio/#queueforge) compares admission, completion and queue delay using [recorded trials](https://github.com/22muppasa/queueforge/blob/main/evidence/benchmark-results.md).
-- [XPerience Coding](https://22muppasa.github.io/smportfolio/#xperience) shows an actual capture of the public XPerience Coding homepage and describes the platform’s family and staff workflows.
+- [XPerience Coding](https://22muppasa.github.io/smportfolio/#xperience) shows an actual capture of the public XPerience Coding homepage and summarizes the platform and coding camps.
 - [RelayGate](https://22muppasa.github.io/smportfolio/#relaygate) shows completed and rejected requests together. The [overload test](https://github.com/22muppasa/RelayGate/blob/main/benchmarks/README.md) uses two local mock backends.
 - [CampusIndex](https://22muppasa.github.io/smportfolio/#CampusIndex) separates the [50,000-document benchmark](https://github.com/22muppasa/CampusIndex/blob/main/benchmarks/latest.md) from the 18-page offline interface.
-- [GlucoGuard](https://22muppasa.github.io/smportfolio/#glucoguard) displays measured precision and recall from [validation counts](https://github.com/22muppasa/GlucoGuard-ML/blob/main/validation.json). No health information is collected.
+- [GlucoGuard](https://22muppasa.github.io/smportfolio/#glucoguard) shows the actual public GlucoGuard homepage with its measured precision and recall in the project’s technical details, based on [validation counts](https://github.com/22muppasa/GlucoGuard-ML/blob/main/validation.json). The portfolio itself does not collect health information.
 - [LifeOS Boards](https://github.com/22muppasa/LifeOS-Boards) models user-defined trackers in SQLite.
 - [Website gallery](https://22muppasa.github.io/smportfolio/#stellaraero) includes aerospace, event, restaurant and storefront design.
 
@@ -32,7 +32,7 @@ python check_portfolio.py
 python check_portfolio.py https://22muppasa.github.io/smportfolio/
 ```
 
-The same checks run against the local file and the GitHub Pages deployment at eight viewport widths from 320 to 1440 pixels. They cover filter URLs across refresh, Back and Forward, the XPerience hero image and project link, crash recovery playback, load controls, the classifier slider, direct links and horizontal overflow. They do not open external demos or submit any forms.
+The same checks run against the local file and the GitHub Pages deployment at eight viewport widths from 320 to 1440 pixels. They cover filter URLs across refresh, Back and Forward, the XPerience hero image and project link, crash recovery playback, load controls, the GlucoGuard hero image, direct links and horizontal overflow. They do not open external demos or submit any forms.
 
 [Featured](https://22muppasa.github.io/smportfolio/#projects) · [Engineering](https://22muppasa.github.io/smportfolio/#engineering) · [Design](https://22muppasa.github.io/smportfolio/#design) · [All](https://22muppasa.github.io/smportfolio/#all-projects)
 
