@@ -7,7 +7,7 @@ from playwright.sync_api import sync_playwright
 def check_page(page, url, width):
     page.set_default_timeout(8000)
     page.goto(url, timeout=45000)
-    page.locator("#publish").wait_for(state="attached")
+    page.locator("#xperience .preview img").wait_for(state="attached")
     assert page.locator("article:visible").count() == 8
     assert page.locator("#necs2026").is_visible()
     assert page.locator("#field").is_hidden()
@@ -16,17 +16,13 @@ def check_page(page, url, width):
 
     page.locator('.quick a[href="#xperience"]').click()
     page.locator("#xperience details[open]").wait_for()
-    family, staff = page.locator("#roles button").all()
-    assert page.locator("#shared").is_visible()
-    for sharing in [False, True]:
-        staff.press("Enter")
-        assert page.locator("#staff").is_visible()
-        page.locator("#publish").press("Space")
-        expected = "Shared with family" if sharing else "Staff only"
-        assert page.inner_text("#visibility") == expected
-        family.press("Enter")
-        assert page.locator("#shared").is_visible() == sharing
-        assert page.locator("#empty").is_visible() != sharing
+    hero = page.locator("#xperience .preview img")
+    assert hero.is_visible()
+    hero.scroll_into_view_if_needed()
+    page.wait_for_function("document.querySelector('#xperience .preview img').complete && document.querySelector('#xperience .preview img').naturalWidth > 0")
+    assert hero.evaluate("(image) => image.naturalWidth === 1330 && image.naturalHeight === 785")
+    assert page.locator("#xperience .preview").get_attribute("href") == "https://xperiencecode.netlify.app/"
+    assert not page.locator("#roles").count()
 
     page.locator("#shape").click()
     assert "02" in page.inner_text("#plate")

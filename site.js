@@ -62,22 +62,6 @@ more.onclick=()=>{
   first.scrollIntoView({block:'start'})
  }
 }
-// Fictional example. No student records or network requests.
-const family=one('#family')
-const staff=one('#staff')
-choose('#roles',i=>{
- family.hidden=i!==0
- staff.hidden=i!==1
-})
-const publish=one('#publish')
-publish.onclick=()=>{
- const project=one('#shared')
- const share=project.hidden
- project.hidden=!share
- one('#empty').hidden=share
- one('#visibility').textContent=share?'Shared with family':'Staff only'
- publish.textContent=share?'Unshare':'Share'
-}
 // Recorded checkpoints in queueforge/evidence/workflow-history.json.
 const steps=[one('#event').textContent,
  'Both jobs finished. The README had 2,042 words and the security policy had 416. The report is waiting for approval.',
