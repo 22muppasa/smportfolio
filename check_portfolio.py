@@ -8,8 +8,8 @@ def check_page(page, url, width):
     page.set_default_timeout(8000)
     page.goto(url, timeout=45000)
     page.locator("#xperience .preview img").wait_for(state="attached")
-    assert page.locator("article:visible").count() == 8
-    assert page.locator("#necs2026").is_visible()
+    assert page.locator("article:visible").count() == 7
+    assert not page.locator("#necs2026").count()
     assert page.locator("#field").is_hidden()
     assert not page.locator("#field a").count()
     assert page.evaluate("document.documentElement.scrollWidth") == width
@@ -32,17 +32,17 @@ def check_page(page, url, width):
         assert checkpoint in page.inner_text("#event")
     page.locator("#rates button").first.click()
     assert "98.4" in page.inner_text("#wait")
-    for project_id in ["xperience", "stellaraero", "necs2026"]:
+    for project_id in ["xperience", "stellaraero"]:
         assert not page.locator("#" + project_id + " details").count()
     gluco = page.locator("#glucoguard .preview img")
     gluco.scroll_into_view_if_needed()
     page.wait_for_function("document.querySelector('#glucoguard .preview img').complete && document.querySelector('#glucoguard .preview img').naturalWidth > 0")
-    assert gluco.evaluate("(image) => image.naturalWidth === 960 && image.naturalHeight === 600")
+    assert gluco.evaluate("(image) => image.naturalWidth === 896 && image.naturalHeight === 558")
     assert page.locator("#glucoguard .preview").get_attribute("href") == "https://glucoguard.netlify.app/"
     assert not page.locator("#threshold").count()
 
     page.locator("#more").click()
-    assert page.locator("article:visible").count() == 18
+    assert page.locator("article:visible").count() == 17
     assert page.locator("article:focus").count() == 1
     page.evaluate("document.querySelectorAll('details').forEach(el => el.open = true)")
     assert page.evaluate("document.documentElement.scrollWidth") == width
@@ -50,7 +50,7 @@ def check_page(page, url, width):
         .filter(el => el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2)
         .map(el => el.parentElement.id)""")
     assert not overflow, overflow
-    for index, count in enumerate([8, 13, 8, 18]):
+    for index, count in enumerate([7, 13, 7, 17]):
         page.locator("#filter button").nth(index).click()
         assert page.locator("article:visible").count() == count
     page.locator("#filter button").first.click()
@@ -66,7 +66,7 @@ def check_page(page, url, width):
     page.locator("#wick:visible").wait_for()
     page.go_forward()
     page.locator("#wick").wait_for(state="hidden")
-    for key, count in [("engineering", 13), ("design", 8), ("all-projects", 18)]:
+    for key, count in [("engineering", 13), ("design", 7), ("all-projects", 17)]:
         page.locator("#" + key).click()
         page.reload()
         page.locator("#" + key + '[aria-pressed="true"]').wait_for()
